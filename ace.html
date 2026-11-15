@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACE Comfort+ – Anfrageformular</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f3f4f6;color:#1f2937}
+  .wrap{max-width:560px;margin:0 auto;padding:24px 16px 48px}
+  .card{background:#fff;border-radius:14px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+  h1{font-size:22px;margin:0 0 6px}
+  h2{font-size:16px;margin:26px 0 4px;padding-top:18px;border-top:1px solid #e5e7eb;color:#047857}
+  .price{display:flex;gap:10px;align-items:baseline;margin:12px 0 4px}
+  .new{font-size:30px;font-weight:700;color:#047857}
+  .old{text-decoration:line-through;color:#9ca3af}
+  .note{font-size:14px;color:#6b7280;margin:0 0 6px}
+  label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+  .de{font-weight:400;color:#9ca3af;font-size:12px}
+  .opt{font-weight:400;color:#9ca3af}
+  input,textarea,select{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:#047857;box-shadow:0 0 0 3px rgba(4,120,87,.15)}
+  .row{display:flex;gap:10px}.row>div{flex:1}
+  .radios{display:flex;gap:8px;flex-wrap:wrap}
+  .radios label{flex:1;min-width:80px;margin:0;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #d1d5db;border-radius:10px;padding:10px;font-weight:500;cursor:pointer}
+  .radios input{width:auto}
+  .toggle{display:flex;gap:10px;align-items:center;font-weight:600;margin-top:14px;cursor:pointer}
+  .toggle input{width:auto}
+  .sub{display:none;background:#f9fafb;border-radius:10px;padding:4px 14px 14px;margin-top:10px}
+  .sub.on{display:block}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:400;margin-top:16px}
+  .check input{width:auto;margin-top:3px}
+  .info{font-size:13px;color:#4b5563;background:#ecfdf5;border-radius:10px;padding:12px;margin-top:18px}
+  button{width:100%;margin-top:22px;padding:14px;border:0;border-radius:10px;background:#047857;color:#fff;font-size:17px;font-weight:600;cursor:pointer}
+  button:hover{background:#065f46}
+  .foot{font-size:12px;color:#9ca3af;text-align:center;margin-top:16px}
+  .wheel-box{text-align:center;background:#f9fafb;border-radius:14px;padding:18px 12px;margin-top:16px}
+  .wheel-box h3{margin:0 0 4px;font-size:17px}
+  .wheel-box p{margin:0 0 12px;font-size:13px;color:#6b7280}
+  .wheel-wrap{position:relative;width:260px;height:260px;margin:0 auto}
+  .pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid #111827;z-index:2}
+  #wheel{width:260px;height:260px;transition:transform 4.5s cubic-bezier(.17,.67,.12,1)}
+  #spin{width:auto;padding:12px 28px;margin-top:14px;background:#f59e0b}
+  #spin:hover{background:#d97706}
+  #spin:disabled{background:#d1d5db;cursor:default}
+  #result{font-size:18px;font-weight:700;color:#047857;margin-top:12px;min-height:24px}
+  #spinErr{display:none;color:#b91c1c;font-size:14px;margin-top:10px;text-align:center}
+  details{border:1px solid #e5e7eb;border-radius:12px;margin-top:14px;background:#fff}
+  summary{cursor:pointer;padding:14px;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"＋";color:#047857;font-size:18px}
+  details[open] summary::after{content:"－"}
+  .dbody{padding:0 14px 14px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:7px 6px;border-bottom:1px solid #f1f5f9;text-align:left;vertical-align:top}
+  th{font-size:12px;color:#6b7280;font-weight:600}
+  td.v{text-align:center;font-weight:600;min-width:72px}
+  .ace{color:#047857}.adac{color:#6b7280}.no{color:#b91c1c}
+  .grp td{background:#f9fafb;font-weight:700;font-size:12px;color:#374151;text-transform:uppercase;letter-spacing:.03em}
+  .hl{background:#fef3c7;border-radius:10px;padding:12px;font-size:14px;margin:10px 0}
+  .tp{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:14px}
+  .tp .n{width:70px;font-weight:600}
+  .tp .bar{flex:1;height:12px;background:#e5e7eb;border-radius:6px;overflow:hidden}
+  .tp .bar i{display:block;height:100%;border-radius:6px}
+  .tp .s{width:90px;text-align:right;font-size:13px}
+  .src{font-size:11px;color:#9ca3af;margin-top:10px}
+  .tpc{display:block;text-decoration:none;color:#191919;border:1px solid #e5e7eb;border-radius:10px;padding:12px;margin:10px 0}
+  .tpn{font-weight:700;font-size:15px;margin-bottom:6px}
+  .tps{display:flex;gap:3px;margin-bottom:6px}
+  .sq{width:28px;height:28px;display:flex;align-items:center;justify-content:center}
+  .sq svg{width:20px;height:20px}
+  .tpl{font-size:13px;color:#6b6b80}
+  .tpl b{color:#191919}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>ACE Comfort+ (Premium) – 1 Jahr</h1>
+    <div class="price"><span class="new">ab 20 €</span><span class="old">statt 140 €</span></div>
+    <p class="note">Aktion gültig bis Ende dieses Monats. Drehen Sie am Glücksrad – der Betrag, den Sie erdrehen, ist Ihr Preis für das erste Jahr. Danach Formular ausfüllen – wir melden uns bei Ihnen.</p>
+
+    <form action="https://formsubmit.co/info@avidelux.com" method="POST">
+      <input type="hidden" name="_subject" value="Neue ACE Comfort+ Anfrage">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="Tarif" value="ACE Comfort+ (Neumitgliedschaft)">
+      <input type="text" name="_honey" style="display:none">
+      <input type="hidden" name="Glücksrad-Preis" id="preis">
+
+      <div class="wheel-box">
+        <h3>🎡 Ihr Glücksrad</h3>
+        <p>Einmal drehen: 20, 30, 40, 50 oder 60 € – jeder Betrag hat die gleiche Chance.</p>
+        <div class="wheel-wrap">
+          <div class="pointer"></div>
+          <svg id="wheel" viewBox="-130 -130 260 260"></svg>
+        </div>
+        <button type="button" id="spin">Jetzt drehen</button>
+        <div id="result"></div>
+      </div>
+
+
+      <details>
+        <summary>✅ Alle Leistungen von ACE Comfort+</summary>
+        <div class="dbody"><table><tr class="grp"><td colspan="2">Unfall &amp; Panne</td></tr><tr><td>Unfall- und Pannenhilfe für private Fahrzeuge bis 3,5 t (Pkw, Motorrad, Wohnmobil, Fahrrad, E-Bike, Pedelec, Scooter)</td><td class="v ace">✓</td></tr><tr><td>Beihilfe bei Unfall/Panne außerhalb Europas</td><td class="v ace">bis 200 €</td></tr><tr><td>Schutz als Fahrer/in fremder Fahrzeuge</td><td class="v ace">✓</td></tr><tr><td>Schutz bei fremden Fahrer/innen Ihres Fahrzeugs</td><td class="v ace">✓</td></tr><tr><td>Fahrradschutzbrief</td><td class="v ace">✓</td></tr><tr><td>Fahrzeugöffnung</td><td class="v ace">bis 200 €</td></tr><tr><td>Fahrzeugbergung</td><td class="v ace">✓</td></tr><tr><td>Abschleppen in Wunschwerkstatt <small style="color:#6b7280">– Umkreis bis 50 km vom Schadenort (gilt nur fürs Abschleppen)</small></td><td class="v ace">bis 50 km</td></tr><tr><td>Erweiterte Pannenhilfe / Beteiligung an Reparaturkosten</td><td class="v ace">bis 100 €</td></tr><tr class="grp"><td colspan="2">Nach Fahrzeugausfall</td></tr><tr><td>Weiter- oder Rückfahrt <small style="color:#6b7280">– ohne Kilometergrenze, schon direkt ab Wohnort</small></td><td class="v ace">✓</td></tr><tr><td>Mietwagen</td><td class="v ace">ab Haustür</td></tr><tr><td>Übernachtungskosten</td><td class="v ace">bis 5 Nächte</td></tr><tr><td>Mobilitätshilfe ab Haustür</td><td class="v ace">bis 100 €</td></tr><tr><td>Fahrzeugrücktransport</td><td class="v ace">✓</td></tr><tr><td>Gepäcktransport</td><td class="v ace">✓</td></tr><tr class="grp"><td colspan="2">Gesundheit &amp; Familie</td></tr><tr><td>Krankenrücktransport</td><td class="v ace">✓</td></tr><tr><td>Rückfahrt nach Krankenhausaufenthalt</td><td class="v ace">✓</td></tr><tr><td>Krankenbesuche</td><td class="v ace">bis 1.000 €</td></tr><tr><td>Rückholung von Kindern unter 18</td><td class="v ace">✓</td></tr><tr><td>Rückholung und Versorgung von Haustieren</td><td class="v ace">✓</td></tr><tr class="grp"><td colspan="2">Reise</td></tr><tr><td>Such-, Rettungs- und Bergungskosten</td><td class="v ace">bis 5.000 €</td></tr><tr><td>Hilfe bei Reiseabbruch</td><td class="v ace">bis 5.000 €</td></tr><tr><td>Hilfeleistungen in besonderen Notfällen</td><td class="v ace">bis 1.000 €</td></tr><tr><td>Arzneimittel- und Brillenversand ins Ausland</td><td class="v ace">✓</td></tr><tr><td>Reisedokumentenservice</td><td class="v ace">✓</td></tr><tr><td>Kreditleistung bei Strafverfolgung im Ausland</td><td class="v ace">bis 2.500 €</td></tr><tr><td>Kreditleistung bei Strafkautionen im Ausland</td><td class="v ace">bis 15.000 €</td></tr><tr class="grp"><td colspan="2">Fahrzeugschäden</td></tr><tr><td>Beihilfe bei Glasbruch, Tierbiss und Elementarschaden</td><td class="v ace">bis 75 €</td></tr><tr><td>Beihilfe bei Tierkollision</td><td class="v ace">bis 300 €</td></tr><tr class="grp"><td colspan="2">Zuhause &amp; Service</td></tr><tr><td>ACE HomeAssist Haustüröffnung</td><td class="v ace">bis 500 €</td></tr><tr><td>Beihilfe für neues Haustürschloss</td><td class="v ace">bis 100 €</td></tr><tr><td>ACE HomeAssist Wespennestentfernung</td><td class="v ace">bis 500 €</td></tr><tr><td>Kostenlose juristische Erstauskunft</td><td class="v ace">✓</td></tr><tr><td>Kostenlose Service-App</td><td class="v ace">✓</td></tr></table>
+          <p class="src">Quelle: ACE-Tarifübersicht „Drei Tarife. Ein Baustein.“ Es gelten die Versicherungsbedingungen des ACE.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>⚖️ ACE vs. ADAC – der Vergleich</summary>
+        <div class="dbody">
+          <div class="hl"><b>ADAC erhöht 2027 die Beiträge</b> – erstmals seit über sechs Jahren, je nach Tarif um 10 bis 55 € pro Jahr. Laut ADAC voraussichtlich im 1. Halbjahr 2027, mit 3 Monaten Vorankündigung.</div>
+          <table><tr><th></th><th style="text-align:center" class="ace">ACE Comfort+</th><th style="text-align:center">ADAC Premium</th></tr><tr><td>Jahresbeitrag Einzelperson</td><td class="v ace">140 €</td><td class="v adac">139 € → <b>174 €</b></td></tr><tr><td>Jahresbeitrag mit Partner</td><td class="v ace">140 €</td><td class="v adac">189 € → <b>234 €</b></td></tr><tr><td colspan="3" style="font-size:12px;color:#6b7280">Kinder unter 18 Jahren sind bei beiden Clubs kostenlos mitgeschützt.</td></tr><tr><td>Familienschutz inklusive</td><td class="v ace">✓</td><td class="v adac">gegen Aufpreis</td></tr><tr><td>Abschleppen in Wunschwerkstatt bis 50 km</td><td class="v ace">✓</td><td class="v adac">✓</td></tr><tr><td>Weiter- oder Rückfahrt nach Fahrzeugausfall</td><td class="v ace">✓ ohne km-Grenze</td><td class="v adac">ab 50 km vom Wohnort</td></tr><tr><td>Mietwagen nach Fahrzeugausfall</td><td class="v ace">ab Haustür</td><td class="v adac">ab 50 km vom Wohnort</td></tr><tr><td>Übernachtungskosten</td><td class="v ace">bis 5 Nächte</td><td class="v adac">bis 3 Nächte</td></tr><tr><td>Such-, Rettungs- und Bergungskosten</td><td class="v ace">bis 5.000 €</td><td class="v adac">bis 500 €</td></tr><tr><td>Hilfe bei Reiseabbruch</td><td class="v ace">bis 5.000 €</td><td class="v adac">bis 2.600 €</td></tr><tr><td>Erweiterte Pannenhilfe / Reparaturkosten</td><td class="v ace">bis 100 €</td><td class="v no">✗</td></tr><tr><td>Haustüröffnung (HomeAssist)</td><td class="v ace">bis 500 €</td><td class="v adac">bis 300 €</td></tr><tr><td>Beihilfe neues Türschloss</td><td class="v ace">bis 100 €</td><td class="v no">✗</td></tr><tr><td>Wespennestentfernung</td><td class="v ace">bis 500 €</td><td class="v no">✗</td></tr><tr><td>Schutz bei fremden Fahrer/innen Ihres Fahrzeugs</td><td class="v ace">✓</td><td class="v no">✗</td></tr><tr><td>Beihilfe Glasbruch, Tierbiss, Elementarschaden</td><td class="v ace">bis 75 €</td><td class="v no">✗</td></tr><tr><td>Beihilfe bei Tierkollision</td><td class="v ace">bis 300 €</td><td class="v no">✗</td></tr><tr><td>Fahrradschutzbrief</td><td class="v ace">europaweit</td><td class="v adac">nur Pannenhilfe in DE</td></tr></table>
+          <div class="hl" style="background:#ecfdf5"><b>Ihr Vorteil:</b> Paar mit Kindern unter 18 – beim ADAC Premium ab 2027 <b>234 €</b>, bei ACE Comfort+ <b>140 €</b>. Das sind <b>94 € Ersparnis pro Jahr</b>, als Einzelperson immerhin 34 € (174 € vs. 140 €) – mit unserem Aktionspreis im ersten Jahr noch deutlich mehr.</div>
+          <p class="src">ADAC-Werte: ADAC Premium laut ACE-Vergleichsübersicht (2025); ADAC-Beiträge 2027 laut ADAC-Beschluss vom Mai 2026 (Einzel/Partner). Stand: November 2026. Alle Angaben ohne Gewähr.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>⭐ Kundenbewertungen auf Trustpilot</summary>
+        <div class="dbody">
+          <a class="tpc" href="https://www.trustpilot.com/review/ace.de" target="_blank" rel="noopener"><div class="tpn">ACE Auto Club Europa</div><div class="tps"><span class="sq" style="background:#00b67a"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.7l7.1-.6z"/></svg></span><span class="sq" style="background:#00b67a"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.7l7.1-.6z"/></svg></span><span class="sq" style="background:#00b67a"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.7l7.1-.6z"/></svg></span><span class="sq" style="background:#00b67a"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.7l7.1-.6z"/></svg></span><span class="sq" style="background:linear-gradient(90deg,#00b67a 50%,#dcdce6 50%)"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.7l7.1-.6z"/></svg></span></div><div class="tpl"><b>Hervorragend</b> · TrustScore <b>4,4</b> · 996 Bewertungen</div></a><a class="tpc" href="https://de.trustpilot.com/review/www.adac.de" target="_blank" rel="noopener"><div class="tpn">ADAC</div><div class="tps"><span class="sq" style="background:#ff8622"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.7l7.1-.6z"/></svg></span><span class="sq" style="background:#ff8622"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.7l7.1-.6z"/></svg></span><span class="sq" style="background:#dcdce6"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.7l7.1-.6z"/></svg></span><span class="sq" style="background:#dcdce6"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.7l7.1-.6z"/></svg></span><span class="sq" style="background:#dcdce6"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.7l7.1-.6z"/></svg></span></div><div class="tpl"><b>Mangelhaft</b> · TrustScore <b>1,8</b> · 7.702 Bewertungen</div></a>
+          <p class="src">Quelle: <a href="https://www.trustpilot.com/review/ace.de" target="_blank" rel="noopener" style="color:#9ca3af">Trustpilot</a> – Profile ace.de und adac.de, Stand: November 2026. Tippen Sie auf eine Karte, um die Bewertungen selbst zu lesen.</p>
+        </div>
+      </details>
+
+      <h2>Mitgliedschaft</h2>
+      <label for="baslama">Gewünschter Beginn</label>
+      <input id="baslama" name="Gewünschter Beginn" type="date" required value="2026-12-31">
+
+      <h2>Persönliche Daten</h2>
+      <label>Anrede</label>
+      <div class="radios">
+        <label><input type="radio" name="Anrede" value="Frau" required> Frau</label>
+        <label><input type="radio" name="Anrede" value="Herr"> Herr</label>
+        <label><input type="radio" name="Anrede" value="Divers"> Divers</label>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="ad">Vorname</label>
+          <input id="ad" name="Vorname" required autocomplete="given-name">
+        </div>
+        <div>
+          <label for="soyad">Name</label>
+          <input id="soyad" name="Name" required autocomplete="family-name">
+        </div>
+      </div>
+
+      <label for="kuce">Straße, Hausnr.</label>
+      <input id="kuce" name="Straße, Hausnr." required autocomplete="street-address">
+
+      <div class="row">
+        <div style="flex:.6">
+          <label for="plz">PLZ</label>
+          <input id="plz" name="PLZ" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code">
+        </div>
+        <div>
+          <label for="seher">Wohnort</label>
+          <input id="seher" name="Wohnort" required autocomplete="address-level2">
+        </div>
+      </div>
+
+      <label for="dogum">Geburtsdatum</label>
+      <input id="dogum" name="Geburtsdatum" type="date" required autocomplete="bday">
+
+      <label for="email">E-Mail</label>
+      <input id="email" name="email" type="email" required autocomplete="email">
+
+      <div class="row">
+        <div>
+          <label for="mobil">Telefon mobil</label>
+          <input id="mobil" name="Telefon mobil" type="tel" required placeholder="01..." autocomplete="tel">
+        </div>
+        <div>
+          <label for="ev">Telefon privat <span class="opt">– optional</span></label>
+          <input id="ev" name="Telefon privat" type="tel">
+        </div>
+      </div>
+
+      <h2>Zusatzoptionen <span class="opt" style="font-size:13px">– optional</span></h2>
+
+      <label class="toggle"><input type="checkbox" id="pT" name="Partnerkarte" value="Ja"> Partnerkarte</label>
+      <div class="sub" id="pS">
+        <label>Anrede Partner/in</label>
+        <div class="radios">
+          <label><input type="radio" name="Partner Anrede" value="Frau"> Frau</label>
+          <label><input type="radio" name="Partner Anrede" value="Herr"> Herr</label>
+          <label><input type="radio" name="Partner Anrede" value="Divers"> Divers</label>
+        </div>
+        <label for="pAd">Vorname, Name Partner/in</label>
+        <input id="pAd" name="Partner Vorname, Name">
+        <label for="pDog">Geburtsdatum Partner/in</label>
+        <input id="pDog" name="Partner Geb.-Datum" type="date">
+      </div>
+
+      <label class="toggle"><input type="checkbox" id="uT" name="U18 Travelcard" value="Ja"> Kostenlose U18 Travelcard für mein(e) Kind(er)</label>
+      <div class="sub" id="uS">
+        <label>1. Kind</label>
+        <div class="radios">
+          <label><input type="radio" name="1. Kind" value="Sohn"> Sohn</label>
+          <label><input type="radio" name="1. Kind" value="Tochter"> Tochter</label>
+        </div>
+        <div class="row">
+          <div><label for="k1">Vorname, Name</label><input id="k1" name="1. Kind Name"></div>
+          <div><label for="k1d">Geburtsdatum</label><input id="k1d" name="1. Kind Geburtsdatum" type="date"></div>
+        </div>
+        <label style="margin-top:18px">2. Kind</label>
+        <div class="radios">
+          <label><input type="radio" name="2. Kind" value="Sohn"> Sohn</label>
+          <label><input type="radio" name="2. Kind" value="Tochter"> Tochter</label>
+        </div>
+        <div class="row">
+          <div><label for="k2">Vorname, Name</label><input id="k2" name="2. Kind Name"></div>
+          <div><label for="k2d">Geburtsdatum</label><input id="k2d" name="2. Kind Geburtsdatum" type="date"></div>
+        </div>
+      </div>
+
+      <h2>Wechsel vom ADAC</h2>
+      <label class="toggle"><input type="checkbox" id="aT" name="ADAC-Wechsel" value="Ja"> Ich bin aktuell ADAC-Mitglied und möchte wechseln</label>
+      <div class="sub" id="aS">
+        <div class="hl" style="margin-top:12px">🎁 <b>Exklusives Wechsler-Angebot:</b> Für ADAC-Mitglieder haben wir ein besonderes Angebot – Details erhalten Sie von uns persönlich. Wir kümmern uns um den Wechsel zum nächstmöglichen Termin.</div>
+        <label for="adacNr">ADAC-Mitgliedsnummer</label>
+        <input id="adacNr" name="ADAC-Mitgliedsnummer" inputmode="numeric" autocomplete="off">
+        <label for="adacTarif">Aktueller ADAC-Tarif</label>
+        <select id="adacTarif" name="ADAC-Tarif">
+          <option value="">– bitte wählen –</option>
+          <option>Basis</option><option>Plus</option><option>Premium</option><option>Weiß nicht</option>
+        </select>
+        <label class="check">
+          <input type="checkbox" id="adacVoll" name="Kündigungsauftrag ADAC" value="Ja">
+          Ich beauftrage die Freera UG, meine ADAC-Mitgliedschaft in meinem Namen zum nächstmöglichen Termin zu kündigen.
+        </label>
+      </div>
+
+      <h2>Kontakt</h2>
+      <label for="elaqe">Wie darf ich Sie kontaktieren?</label>
+      <select id="elaqe" name="Kontaktweg">
+        <option>WhatsApp</option>
+        <option>Anruf</option>
+        <option>E-Mail</option>
+      </select>
+
+      <label for="qeyd">Anmerkung / Frage <span class="opt">– optional</span></label>
+      <textarea id="qeyd" name="Anmerkung" rows="3"></textarea>
+
+      <h2>Bankverbindung <span class="opt" style="font-size:13px">– optional</span></h2>
+      <label for="iban">IBAN</label>
+      <input id="iban" name="IBAN" placeholder="DE00 0000 0000 0000 0000 00" autocomplete="off" inputmode="text" maxlength="34">
+      <div id="ibanErr" style="display:none;color:#b91c1c;font-size:13px;margin-top:6px">Bitte prüfen Sie die IBAN – sie scheint nicht korrekt zu sein.</div>
+      <label for="inhaber">Kontoinhaber <span class="opt">– falls abweichend</span></label>
+      <input id="inhaber" name="Abweichender Kontoinhaber">
+
+      <div class="info">
+        <b>Laufzeit &amp; Verlängerung:</b> Die Mitgliedschaft verlängert sich automatisch um jeweils ein weiteres Jahr, wenn sie nicht rechtzeitig gekündigt wird. Kündigung schriftlich mit einer Frist von 3 Monaten zum Jahresende. <b>Bei Beginn am 31.12.2026 ist die Kündigung bereits zum 31.12.2027 möglich</b> (Eingang beim ACE bis spätestens 30.09.2027). Der Aktionspreis gilt für das erste Jahr.
+      </div>
+
+      <div class="info">
+        <b>Sie möchten Ihre IBAN nicht online angeben?</b> Kein Problem – lassen Sie das Feld einfach leer. Wir rufen Sie an und Sie nennen uns Ihre IBAN telefonisch.<br><br>
+        <b>Unterschrift:</b> Nach der Erfassung erhalten Sie vom ACE einen Bestätigungslink per SMS oder E-Mail. Erst mit Ihrer Bestätigung wird der Antrag wirksam.
+      </div>
+
+      <label class="check">
+        <input type="checkbox" name="Einwilligung" value="Ja" required>
+        Ich habe die <a href="https://freeraconsulting.com/privacy.html" target="_blank" rel="noopener" style="color:#047857">Datenschutzhinweise</a> gelesen und bin einverstanden, dass die Freera UG meine Angaben (ggf. inkl. IBAN) ausschließlich zur Kontaktaufnahme und zur Erfassung meines ACE-Mitgliedsantrags verwendet werden.
+      </label>
+
+      <div id="spinErr">Bitte drehen Sie zuerst am Glücksrad.</div>
+      <button type="submit">Absenden</button>
+    </form>
+  </div>
+  <p class="foot">Ein Angebot der Freera UG – offizieller Kooperationspartner des ACE Auto Club Europa e.V.<br>
+    Freera UG · 45475 Mülheim an der Ruhr · <a href="mailto:contact@freeraconsulting.com" style="color:#9ca3af">contact@freeraconsulting.com</a> · +49 1522 4001111 · USt-IdNr. DE369532975<br>
+    <a href="https://freeraconsulting.com/privacy.html" target="_blank" rel="noopener" style="color:#9ca3af">Impressum &amp; Datenschutz</a></p>
+</div>
+<script>
+  (function(){
+    var vals=[20,30,40,50,60],cols=['#047857','#f59e0b','#2563eb','#db2777','#7c3aed'],w=document.getElementById('wheel'),n=vals.length,seg=360/n,svg='';
+    for(var i=0;i<n;i++){var a0=(i*seg-90)*Math.PI/180,a1=((i+1)*seg-90)*Math.PI/180,r=125;
+      svg+='<path d="M0 0 L'+(r*Math.cos(a0))+' '+(r*Math.sin(a0))+' A'+r+' '+r+' 0 0 1 '+(r*Math.cos(a1))+' '+(r*Math.sin(a1))+' Z" fill="'+cols[i]+'" stroke="#fff" stroke-width="3"/>';
+      var am=((i+.5)*seg-90)*Math.PI/180;
+      svg+='<text x="'+(80*Math.cos(am))+'" y="'+(80*Math.sin(am))+'" fill="#fff" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="middle" transform="rotate('+((i+.5)*seg)+' '+(80*Math.cos(am))+' '+(80*Math.sin(am))+')">'+vals[i]+' €</text>';}
+    svg+='<circle r="16" fill="#fff" stroke="#111827" stroke-width="3"/>';
+    w.innerHTML=svg;
+    var btn=document.getElementById('spin'),res=document.getElementById('result'),pr=document.getElementById('preis');
+    function show(v){res.textContent='🎉 Ihr Preis: '+v+' € für das erste Jahr (statt 140 €)';pr.value=v+' €';btn.disabled=true;btn.textContent='Bereits gedreht';document.getElementById('spinErr').style.display='none'}
+    var saved=null;try{saved=localStorage.getItem('aceSpin')}catch(e){}
+    if(saved){var k=vals.indexOf(+saved);if(k>-1){w.style.transition='none';w.style.transform='rotate('+(360-(k+.5)*seg)+'deg)';show(+saved)}}
+    btn.addEventListener('click',function(){
+      var buf=new Uint32Array(1);(window.crypto||{getRandomValues:function(b){b[0]=Math.floor(Math.random()*4294967296);return b}}).getRandomValues(buf);
+      var k=buf[0]%n,jit=(Math.random()-.5)*seg*.7,deg=360*6+(360-(k+.5)*seg)+jit;
+      btn.disabled=true;w.style.transform='rotate('+deg+'deg)';
+      setTimeout(function(){show(vals[k]);try{localStorage.setItem('aceSpin',vals[k])}catch(e){}},4600);
+    });
+    document.querySelector('form').addEventListener('submit',function(e){if(!pr.value){e.preventDefault();document.getElementById('spinErr').style.display='block';btn.scrollIntoView({behavior:'smooth',block:'center'})}});
+  })();
+
+  function link(t,s){var c=document.getElementById(t),b=document.getElementById(s);c.addEventListener('change',function(){b.classList.toggle('on',c.checked)})}
+  link('pT','pS');link('uT','uS');link('aT','aS');
+  var ib=document.getElementById('iban'),er=document.getElementById('ibanErr');
+  function okIban(v){v=v.replace(/\s+/g,'').toUpperCase();if(!v)return true;if(!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(v))return false;if(v.slice(0,2)==='DE'&&v.length!==22)return false;
+    var r=v.slice(4)+v.slice(0,4),n='';for(var i=0;i<r.length;i++){var c=r[i];n+=/[A-Z]/.test(c)?(c.charCodeAt(0)-55):c}
+    var m=0;for(var j=0;j<n.length;j++){m=(m*10+ +n[j])%97}return m===1}
+  ib.addEventListener('input',function(){var v=ib.value.replace(/\s+/g,'').toUpperCase();ib.value=v.replace(/(.{4})/g,'$1 ').trim();er.style.display='none'});
+  document.querySelector('form').addEventListener('submit',function(e){var a=document.getElementById('aT');if(a.checked&&!document.getElementById('adacNr').value.trim()){e.preventDefault();document.getElementById('adacNr').focus();return}if(!okIban(ib.value)){e.preventDefault();er.style.display='block';ib.focus()}});
+</script>
+</body>
+</html>
